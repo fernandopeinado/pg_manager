@@ -32,8 +32,8 @@ public class SqlResourceLoader {
     public String loadQuery(String queryName) {
         ClassLoader cl = Thread.currentThread().getContextClassLoader();
         String baseDir = "pg" + databaseMajorVersion;
-        if (databaseMajorVersion > 13) {
-            baseDir = "pg13";
+        if (databaseMajorVersion > 18) {
+            baseDir = "pg18";
         }
         try (InputStream in = cl.getResourceAsStream("br/com/cas10/pgman/"+ baseDir +"/"+ queryName +".sql")) {
             return IOUtils.toString(in);
